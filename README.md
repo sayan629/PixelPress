@@ -22,8 +22,7 @@
 <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
 <img src="https://img.shields.io/badge/Express.js-API-000000?style=flat-square&logo=express&logoColor=white" alt="Express"/>
 <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
-<img src="https://img.shields.io/badge/Vercel-Frontend%20Deploy-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"/>
-<img src="https://img.shields.io/badge/Render-Backend%20Deploy-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render"/>
+<img src="https://img.shields.io/badge/Render-Deployed-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render"/>
 
 <br/><br/>
 
@@ -100,7 +99,7 @@ The application uses a **React** frontend and a **Node.js / Express** backend, w
 | **Image Storage and Processing** | Cloudinary |
 | **AI Background Removal** | ClearBackdrop API |
 | **Payment Gateway** | Razorpay (Test Mode) |
-| **Deployment** | Vercel (Frontend), Render (Backend) |
+| **Deployment** | Render (Frontend and Backend) |
 
 </div>
 
@@ -306,22 +305,25 @@ During the reported production-readiness audit:
 🌐 **Live Application:** [pixelpress-1.onrender.com](https://pixelpress-1.onrender.com)
 📦 **GitHub Repository:** [github.com/sayan629/PixelPress](https://github.com/sayan629/PixelPress)
 
-The project is set up for a split deployment: **frontend on Vercel**, **backend on Render**. Configure environment variables through each hosting dashboard.
+Both the **frontend and the backend are deployed on Render**. Configure environment variables through the Render dashboard for each service.
 
-### ▲ Frontend (Vercel)
+### 🌐 Frontend (Render Static Site)
 
 <div align="center">
 
 | Setting | Value |
 |:---|:---|
 | **Root Directory** | `client` |
-| **Build Command** | `npm run build` |
-| **Output Directory** | `dist` |
+| **Build Command** | `npm install && npm run build` |
+| **Publish Directory** | `dist` |
 | **Environment Variables** | `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID`, `VITE_RAZORPAY_KEY_ID` |
 
 </div>
 
-### 🟢 Backend (Render)
+> [!TIP]
+> Because the app uses React Router, add a **rewrite rule** on the static site: source `/*` → destination `/index.html`. Without it, refreshing a page like `/dashboard` returns a 404.
+
+### 🟢 Backend (Render Web Service)
 
 <div align="center">
 
