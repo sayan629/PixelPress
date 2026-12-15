@@ -1,0 +1,55 @@
+const PLANS = {
+  free: {
+    id: 'free',
+    name: 'Free',
+    price: 0,
+    currency: 'INR',
+    billingCycle: 'monthly',
+    monthlyCredits: 100,
+    bgRemoveCredits: 50,
+    maxFileSizeMB: 5,
+    features: [
+      '25 image processing credits / month',
+      '5 AI background removals / month',
+      'Basic image resizing & compression',
+      'Standard format conversion (JPG, PNG, WEBP)',
+      'Basic image history',
+    ],
+  },
+  pro: {
+    id: 'pro',
+    name: 'Pro',
+    price: 499,
+    currency: 'INR',
+    billingCycle: 'monthly',
+    monthlyCredits: 500,
+    bgRemoveCredits: 150,
+    maxFileSizeMB: 15,
+    features: [
+      '500 image processing credits / month',
+      '150 AI background removals / month',
+      'All advanced image filters & presets',
+      'Full format conversion (incl. AVIF)',
+      'Extended image history & priority processing',
+    ],
+  },
+  business: {
+    id: 'business',
+    name: 'Business',
+    price: 1499,
+    currency: 'INR',
+    billingCycle: 'monthly',
+    monthlyCredits: 2500,
+    bgRemoveCredits: 1000,
+    maxFileSizeMB: 25,
+    features: [
+      '2,500 image processing credits / month',
+      '1,000 AI background removals / month',
+      'Extended cloud storage allowance',
+      'Advanced usage analytics',
+      'Priority support & team-ready workspace',
+    ],
+  },
+};
+
+module.exports = PLANS;

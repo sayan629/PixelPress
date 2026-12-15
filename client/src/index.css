@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8B5CF6;
+  --color-secondary: #A78BFA;
+  --color-accent: #C084FC;
+  --color-surface: #0B0B12;
+  --color-surface-low: #12121C;
+  --color-surface-card: #171725;
+  --color-surface-high: #1E1E30;
+  --color-border-subtle: #29293A;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #A1A1AA;
+  --color-success: #22C55E;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+
+  --font-display: "Sofia Sans Semi Condensed", sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+@layer base {
+  body {
+    background-color: #0B0B12;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.light body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  html.light .bg-\[\#0B0B12\],
+  html.light .bg-zinc-950,
+  html.light .bg-zinc-950\/80 {
+    background-color: #F8FAFC !important;
+  }
+
+  html.light .bg-\[\#12121C\],
+  html.light .bg-\[\#12121C\]\/80,
+  html.light .bg-zinc-900,
+  html.light .bg-zinc-900\/50,
+  html.light .bg-zinc-900\/60,
+  html.light .bg-zinc-900\/30 {
+    background-color: #FFFFFF !important;
+  }
+
+  html.light .bg-\[\#171725\],
+  html.light .bg-\[\#1E1E30\] {
+    background-color: #F1F5F9 !important;
+  }
+
+  html.light .text-white,
+  html.light .text-\[\#F8FAFC\],
+  html.light .text-zinc-100,
+  html.light .text-zinc-200,
+  html.light .text-zinc-300 {
+    color: #0F172A !important;
+  }
+
+  html.light .text-\[\#A1A1AA\],
+  html.light .text-zinc-400 {
+    color: #475569 !important;
+  }
+
+  html.light .border-\[\#29293A\],
+  html.light .border-zinc-800,
+  html.light .border-zinc-800\/80 {
+    border-color: #E2E8F0 !important;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.checkerboard-bg {
+  background-image: linear-gradient(45deg, #171725 25%, transparent 25%),
+    linear-gradient(-45deg, #171725 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #171725 75%),
+    linear-gradient(-45deg, transparent 75%, #171725 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #1E1E30;
+}

@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — PixelPress</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0B0B12',
+        'primary-container': '#3C0091',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#A78BFA',
+        'on-secondary': '#21005E',
+        'secondary-container': '#381385',
+        'on-secondary-container': '#E8DDFF',
+        'accent': '#C084FC',
+        'tertiary': '#C084FC',
+        'on-tertiary': '#2C0051',
+        'surface': '#0B0B12',
+        'surface-container-lowest': '#0B0B12',
+        'surface-container-low': '#12121C',
+        'surface-container': '#171725',
+        'surface-container-high': '#1E1E30',
+        'surface-container-highest': '#26263A',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#5E5D69',
+        'outline-variant': '#29293A',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+        'warning': '#F59E0B',
+        'on-warning': '#261700',
+        'primary-40': '#6D3BD7',
+        'primary-80': '#D0BCFF',
+        'primary-90': '#E9DDFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Semi Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Semi Condensed"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface text-on-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-surface-container-low border-r border-outline-variant hidden lg:flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <!-- Brand -->
+        <a href="#" class="flex items-center justify-between px-2 py-1 rounded hover:bg-surface-container transition-colors duration-state-change">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_fix_high</span>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">PixelPress</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Pro</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../bg-remover/AiBackgroundRemover.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers_clear</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Background Remover</span>
+          </a>
+          <a href="../image-resizer/ImageResizer.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">aspect_ratio</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Image Resizer</span>
+          </a>
+          <a href="../image-compressor/ImageCompressor.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">compress</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Image Compressor</span>
+          </a>
+          <a href="../image-filters/ImageFilters.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Image Filters</span>
+          </a>
+          <a href="../format-converter/FormatConverter.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Format Converter</span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Images</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Subscription</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar -->
+      <div class="p-4 flex flex-col gap-3 border-t border-outline-variant">
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">AI Credits</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">42 / 100</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+            <div class="h-full w-2/5 rounded-full bg-primary"></div>
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Upgrade Plan</span>
+          </button>
+        </div>
+
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span data-design-text-token="body-sm" class="text-body-sm">Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-3 px-2 py-1.5 rounded bg-surface-container border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlpN3RLZt1V9rcEZg21Sj05IO26g1fO872cqlJEgZaZ6i-1tCZ_UgWx-2R-UVFQnrd_StL51Ffp90Y6a3uqeeVvXxlMOJoxlofVYsyZbsgQhbNCKmV4G7_PYwHKRAI2AzpxQsnYjM8ZfD2E_Vcq2SiDRNU8ee5cOJImzWMpLzSztSUKidnt65eD87L_lcmlKofGRlCMpwG1X5I6c2PNY4iw0ihBoL1cfgahvcsdeVNIw6CzHDp" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Elena Vance</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant truncate">elena@pixelpress.io</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Top Navigation -->
+      <header class="h-16 shrink-0 bg-surface-container-low border-b border-outline-variant px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <span class="text-on-surface-variant">PixelPress</span>
+            <span class="text-on-surface-variant" aria-hidden="true">/</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="hidden md:flex relative items-center w-72">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Search tools, images, presets..." class="w-full rounded bg-surface-container border border-outline-variant pl-9 pr-3 py-1.5 text-body-sm text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">bolt</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">42 credits</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent"></span>
+          </button>
+
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlpN3RLZt1V9rcEZg21Sj05IO26g1fO872cqlJEgZaZ6i-1tCZ_UgWx-2R-UVFQnrd_StL51Ffp90Y6a3uqeeVvXxlMOJoxlofVYsyZbsgQhbNCKmV4G7_PYwHKRAI2AzpxQsnYjM8ZfD2E_Vcq2SiDRNU8ee5cOJImzWMpLzSztSUKidnt65eD87L_lcmlKofGRlCMpwG1X5I6c2PNY4iw0ihBoL1cfgahvcsdeVNIw6CzHDp" alt="Elena Vance profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
+        <!-- Welcome Row -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Welcome back, Elena</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Everything you need to edit images, all in one place. Pick a tool or resume a recent project.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="../bg-remover/AiBackgroundRemover.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload &amp; Edit</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Usage Statistics -->
+        <section aria-label="Usage Statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Images Processed</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">image</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">1,284</p>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+18%</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">AI Credits Remaining</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">42 / 100</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Renews Jan 1</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Bandwidth Saved</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">compress</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">1.84 GB</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-success font-mono tabular-nums">76% avg</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Cloud Storage</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-secondary-container text-on-secondary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_done</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">3.2 / 10 GB</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">148 files</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quick Editing Tools -->
+        <section class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Quick Editing Tools</h2>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">5 studio workspaces ready</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-stretch">
+            <a href="../bg-remover/AiBackgroundRemover.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3 hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers_clear</span>
+                </span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">AI</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Background Remover</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1">1-click cutout &amp; transparent PNG</p>
+              </div>
+            </a>
+
+            <a href="../image-resizer/ImageResizer.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3 hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-high text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">aspect_ratio</span>
+                </span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Presets</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Image Resizer</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1">Social &amp; custom pixel sizing</p>
+              </div>
+            </a>
+
+            <a href="../image-compressor/ImageCompressor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3 hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-high text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">compress</span>
+                </span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Web-ready</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Image Compressor</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1">Shrink file size up to 85%</p>
+              </div>
+            </a>
+
+            <a href="../image-filters/ImageFilters.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3 hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-high text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+                </span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">7 Filters</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Image Filters</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1">Color grade, blur &amp; sharpen</p>
+              </div>
+            </a>
+
+            <a href="../format-converter/FormatConverter.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3 hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-high text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+                </span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">AVIF / WEBP</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Format Converter</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1">JPG, PNG, WEBP &amp; AVIF</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Weekly Activity Chart + Recent Activity -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-stretch">
+          <!-- Weekly Processing Volume -->
+          <article class="xl:col-span-2 bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6">
+            <header class="flex items-center justify-between gap-4">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Weekly Processing Activity</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Images edited across all tools over the last 7 days</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">194 total</span>
+            </header>
+
+            <div class="grid grid-cols-7 gap-3 items-end h-44 pt-4">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">22</span>
+                <div class="w-full max-w-10 rounded-t bg-primary-container h-20"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Mon</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">34</span>
+                <div class="w-full max-w-10 rounded-t bg-primary h-28"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Tue</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19</span>
+                <div class="w-full max-w-10 rounded-t bg-primary-container h-16"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Wed</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">41</span>
+                <div class="w-full max-w-10 rounded-t bg-primary h-32"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Thu</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">38</span>
+                <div class="w-full max-w-10 rounded-t bg-primary h-28"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Fri</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">16</span>
+                <div class="w-full max-w-10 rounded-t bg-primary-container h-14"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Sat</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">24</span>
+                <div class="w-full max-w-10 rounded-t bg-secondary-container h-20"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">Sun</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Activity -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recent Activity</h2>
+              <span data-design-text-token="label-sm" class="text-label-sm text-secondary">Live log</span>
+            </header>
+            <ul class="flex flex-col gap-3">
+              <li class="flex items-start gap-3 pb-3 border-b border-outline-variant">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers_clear</span>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">sneaker_studio.png</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">AI background removed · 1 credit</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">4m ago</span>
+              </li>
+              <li class="flex items-start gap-3 pb-3 border-b border-outline-variant">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">compress</span>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">mountain_twilight.jpg</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Compressed 4.8 MB → 790 KB</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">28m ago</span>
+              </li>
+              <li class="flex items-start gap-3 pb-3 border-b border-outline-variant">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">aspect_ratio</span>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">campaign_hero_yt.png</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Resized to 1280 × 720 px</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">2h ago</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">headphones_product.webp</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Converted JPG → WEBP</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">5h ago</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Recent Projects -->
+        <section class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent Projects</h2>
+            <a href="#" class="text-label-md font-label text-secondary hover:text-on-surface transition-colors duration-state-change">View all in My Images →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div class="h-44 bg-surface-container-high overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfISAX3c-LNq2w6EgQL6tDYxeCIO8ULdumFQB0fBksumLP3FOuV_wInRXu6xbSjPYVWnNXa6mmtbQm4eVwjkmtSywVbXV7boGIXDi3VSLguKtzuvXlGeltGTwJZkyjWpZxMt_gantqQH4r5UAF_udTigLRox48DlvB5fkjaea7Yny13gcnvvTxceeRIgpWNy7cSerQSw0Ct4BsFjy3ejg81fXSHrvQyNzN4twI1BOh0_B5gWmBFrBVcA" alt="Violet running sneaker studio shot" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">sneaker_cutout.png</h3>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1200 × 1200 · 420 KB</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">BG Removed</span>
+                </header>
+                <footer class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                  <a href="../bg-remover/AiBackgroundRemover.html" class="text-label-md font-label text-secondary hover:text-on-surface">Open Editor</a>
+                  <button type="button" aria-label="Download sneaker_cutout.png" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-label-sm font-label">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                    <span>PNG</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div class="h-44 bg-surface-container-high overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1DylmGppnz7X4Jzzzhrmo105_in2Glj9BBKHlaOsZF_ndwHZIVFCUXL1lmXg7ih2UQTOidKhBSg2ooIYeS1WDwGj-P3YP25wtROH55OT0v1UViGV1UV7omlqEb8-q_ky2Al-f1s9zI3kIGTQz6AgF1vFtrG-pzSrCgiyEA3HC9MA42JC30uLpOCgwJQHhk5J1nR5D3roDHG0U0PHOOVvAMmzntg0UhuO3EO1QJe9zMLrNkV19rfrbrQ3s" alt="Alpine cabin twilight lake reflection" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">mountain_twilight.jpg</h3>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1920 × 1080 · 790 KB</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">-83%</span>
+                </header>
+                <footer class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                  <a href="../image-compressor/ImageCompressor.html" class="text-label-md font-label text-secondary hover:text-on-surface">Open Editor</a>
+                  <button type="button" aria-label="Download mountain_twilight.jpg" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-label-sm font-label">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                    <span>JPG</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div class="h-44 bg-surface-container-high overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKo4MZnEjytahjxHCGypBe5GqPs6iXSHQQUECWcqqrisZvS253s-rSKhdol9UP6Q24jEvrthgW33Y4KUzf26gotkHu_zXR6yJbZc2nogam5fMNqq-gab7fPqp9XvDv6CDv5Rkz7hUjef1DunTqimTmvIuN68FWWSvHx8iOW2l5Zk6kyPdU4Mn6BZQWhgm3FMEwyWdi9seEMi1I-hObfIPgEKhLRt6LOa-iGWJR938PjUafFS_0DSaiua3af2Q" alt="Editorial studio portrait" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">portrait_vintage.png</h3>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1600 × 1200 · 1.2 MB</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Filtered</span>
+                </header>
+                <footer class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                  <a href="../image-filters/ImageFilters.html" class="text-label-md font-label text-secondary hover:text-on-surface">Open Editor</a>
+                  <button type="button" aria-label="Download portrait_vintage.png" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-label-sm font-label">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                    <span>PNG</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div class="h-44 bg-surface-container-high overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8_gTwhJhBKXlx8c98n8L0UjElAI6X7cxkG4RZZwT598TabOAHZyS1vlS6ay4uNTOePHjjrQ91bLGn8CW-Q7vjkD0cTYpOuwurxi5zlLtuAlb8B6dacMxEdc_UTaIKelUE9Ov9O3Xc503kqhdAxJzWN3k_GqBUF1aem1anDDM4QWJX66XbGpcBB96u2a87rAssLAJZUbVOJX-IRlRtiRCN4v_aTJ5OXOXkV7nm4rUNUQRIVmO87ULsjGcE7Cg" alt="Matte black studio headphones" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">headphones_web.webp</h3>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2400 × 1800 · 640 KB</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0">WEBP</span>
+                </header>
+                <footer class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                  <a href="../format-converter/FormatConverter.html" class="text-label-md font-label text-secondary hover:text-on-surface">Open Editor</a>
+                  <button type="button" aria-label="Download headphones_web.webp" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-label-sm font-label">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                    <span>WEBP</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
